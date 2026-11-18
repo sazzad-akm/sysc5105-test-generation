@@ -10,15 +10,17 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Category-partition (black-box) tests for Quadratic.solveQuadratic.
- * Test frames and boundaries are taken from quadratic-category-partition.md.
+ * Test frames and boundaries are taken from quadratic-category-partition.md;
+ * expected results come from quadratic-spec.md.
  *
  * Characteristics:
  *   A = sign of a             (A1 neg / A2 zero [Error] / A3 pos)
  *   B = sign of c             (B1 neg / B2 zero [Single] / B3 pos)
  *   C = sign of discriminant  (C1 neg / C2 zero / C3 pos)
  *   D = sign of b             (D1 neg [Single] / D2 zero [Single] / D3 pos)
+ *   E = magnitude             (E1 normal / E2 extreme, overflow [Error])
  *
- * 12 frame tests + 6 boundary off-point tests = 18 tests.
+ * 13 frame tests + 6 boundary off-point tests = 19 tests.
  * Boundary on-points are not repeated: they are the same inputs as F1, F2 and F4.
  */
 public class QuadraticCategoryPartitionTest {
@@ -155,6 +157,15 @@ public class QuadraticCategoryPartitionTest {
                 "x1 = i\n" +
                 "x2 = -i",
                 runTest(1, 0, 1));
+    }
+
+    // F13: E2 [Error] -- coefficients so large that b^2 - 4ac overflows.
+    // The documentation says precision loss is detected and the computation is
+    // aborted (quadratic-spec.md, R7).
+    @Test
+    void f13_extremeMagnitude_throws() {
+        assertThrows(NotEnoughPrecisionException.class, () -> runTest(1e200, 1e200, 1e200));
+        assertEquals("", captured.toString(), "nothing should be printed on error");
     }
 
     // ------------------------------------------------------------------

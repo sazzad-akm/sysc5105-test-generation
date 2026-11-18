@@ -8,6 +8,7 @@
 | **B**. What is the sign of `c`? | B1: Negative | B2: Zero [Single] | B3: Positive |
 | **D**. What is the sign of `b`? | D1: Negative [Single] | D2: Zero [Single] | D3: Positive |
 | **C**. What is the sign of the discriminant (b² − 4ac)? | C1: Negative | C2: Zero | C3: Positive |
+| **E**. What is the magnitude of the coefficients? | E1: Normal | E2: Extreme, overflow [Error] | — |
 
 ## Constraints
 
@@ -15,10 +16,11 @@
 - **B2** (c = 0): the equation becomes x(ax + b) = 0, which is still solvable, with the roots 0 and −b/a. The spec requires zero coefficients to be handled, so this is a valid input, not an error. It is a **[Single]** block: it is tested once, in a single frame (with A3 and D3; since 4ac = 0, the discriminant is b² > 0, so C3).
 - When `a` and `c` have different signs (A1/B3 or A3/B1), −4ac is positive, so the discriminant is always positive (C3 only).
 - **D1** (b < 0) and **D2** (b = 0) are **[Single]** blocks: each is tested once, in a single frame, and not combined with the other blocks. All other frames use D3 (b > 0).
+- **E2** (extreme magnitude): the coefficients are so large that b² − 4ac cannot be represented (overflow). The documentation (`quadratic-spec.md`, R7) says loss of precision is detected and the computation is aborted, so the expected result is `NotEnoughPrecisionException`. This is an **[Error]** block with a single frame. All other frames use E1 (normal magnitude).
 - `b` is one of the three inputs, so it is partitioned by sign like `a` and `c`. `b = 0` also gives a distinct kind of answer: the equation becomes ax² + c = 0, and when a and c have the same sign the roots are purely imaginary (±i·√(c/a)).
 
-Raw combinations: 3 × 3 × 3 × 3 = 81. After the constraints:
-1 error frame (A2) + 3 single frames (B2, D1, D2) + 6 same-sign frames (A1/B1 or A3/B3, each with C1, C2, C3) + 2 different-sign frames (C3 only) = **12 frames**.
+Raw combinations: 3 × 3 × 3 × 3 × 2 = 162. After the constraints:
+2 error frames (A2, E2) + 3 single frames (B2, D1, D2) + 6 same-sign frames (A1/B1 or A3/B3, each with C1, C2, C3) + 2 different-sign frames (C3 only) = **13 frames**.
 
 ## Boundaries
 
@@ -61,8 +63,11 @@ Observed results for the boundary inputs (from running `Quadratic.solveQuadratic
 | F10 | A3, B1, C3, D3 | (1, 1, -1) | `x1 = -1.618033988749895`, `x2 = 0.6180339887498948` | a is positive (A3) and c is negative (B1), so their signs differ. Then −4ac is positive, so the discriminant is always positive (C3). |
 | F11 | D1 [Single] (A3, B3, C3) | (1, -5, 1) | `x1 = 4.7912878474779195`, `x2 = 0.20871215252208003` | b is negative (D1). D1 is a [Single] block, so it is tested once. The roots are the mirror image of F5, since changing the sign of b flips the sign of both roots. |
 | F12 | D2 [Single] (A3, B3, C1) | (1, 0, 1) | `x1 = i`, `x2 = -i` | b is zero (D2). D2 is a [Single] block, so it is tested once. The equation becomes x² + 1 = 0, so the roots are purely imaginary (±i). |
+| F13 | E2 [Error] | (1e200, 1e200, 1e200) | `NotEnoughPrecisionException` | The coefficients are extremely large (E2), so b² − 4ac overflows. The documentation says precision loss is detected and the computation is aborted. E2 is an [Error] block, so it gets a single frame. |
 
 ## Notes
 
 - The example values are one choice per frame; any value in the same blocks gives the same frame.
+- E (magnitude) has no boundary in the table: the documentation does not say at what size overflow or precision loss must be detected ("where possible"), so there is no known on-point/off-point (gap G-Q1 in `quadratic-spec.md`).
+- Total: 13 frame tests + 6 boundary off-point tests = **19 tests**.
 - Expected results come from the specification (the mathematically correct roots in standard form), not from the program's output.
