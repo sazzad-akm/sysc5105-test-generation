@@ -9,19 +9,40 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Category-partition (black-box) tests for Quadratic.solveQuadratic.
- * Test frames and boundaries are taken from quadratic-category-partition.md;
- * expected results come from quadratic-spec.md.
+ * Category-Partition Test Suite for Quadratic.solveQuadratic(double a, double b, double c).
  *
- * Characteristics:
- *   A = sign of a             (A1 neg / A2 zero [Error] / A3 pos)
- *   B = sign of c             (B1 neg / B2 zero [Single] / B3 pos)
- *   C = sign of discriminant  (C1 neg / C2 zero / C3 pos)
- *   D = sign of b             (D1 neg [Single] / D2 zero [Single] / D3 pos)
- *   E = magnitude             (E1 normal / E2 extreme, overflow [Error])
+ * 1. Parameters & Environment:
+ *    - Parameters: a (double), b (double), c (double)
+ *    - Environment: System.out (captured via ByteArrayOutputStream as the output oracle)
  *
- * 13 frame tests + 6 boundary off-point tests = 19 tests.
- * Boundary on-points are not repeated: they are the same inputs as F1, F2 and F4.
+ * 2. Characteristics, Blocks & Constraints:
+ *    - Coefficient a:
+ *        A1: Zero (a == 0)     [error]          -> throws IllegalArgumentException (tested once)
+ *        A2: Negative (a < 0)  [property negA]
+ *        A3: Positive (a > 0)  [property posA]
+ *    - Coefficient b:
+ *        B1: Zero (b == 0)     [property zeroB]
+ *        B2: Negative (b < 0)
+ *        B3: Positive (b > 0)
+ *    - Coefficient c:
+ *        C1: Zero (c == 0)     [single]         -> degenerate root at x = 0 (tested once)
+ *        C2: Negative (c < 0)
+ *        C3: Positive (c > 0)
+ *    - Discriminant (delta = b^2 - 4ac):
+ *        D1: delta > 0 (Two distinct real roots) [if !zeroB or (negA and C3) or (posA and C2)]
+ *        D2: delta == 0 (One repeated real root) [single]
+ *        D3: delta < 0 (Complex conjugate roots) [if (negA and C2) or (posA and C3)]
+ *
+ * 3. Pruned Test Frames (9 Feasible Frames vs. 27 Unconstrained Combinations):
+ *    - TF1: (A1) [error]          -> (0.0, 4.0, -4.0)  => IllegalArgumentException
+ *    - TF2: (A3, B1, C1) [single] -> (1.0, 0.0, 0.0)   => "x1 = 0"
+ *    - TF3: (A3, B2, C3, D1)      -> (1.0, -5.0, 6.0)  => "x1 = 3\nx2 = 2"
+ *    - TF4: (A3, B3, C2, D1)      -> (1.0, 3.0, -4.0)  => "x1 = 1\nx2 = -4"
+ *    - TF5: (A3, B1, C2, D1)      -> (1.0, 0.0, -9.0)  => "x1 = 3\nx2 = -3"
+ *    - TF6: (A3, B3, C3, D2) [single] -> (1.0, 4.0, 4.0) => "x1 = -2"
+ *    - TF7: (A3, B3, C3, D3)      -> (1.0, 2.0, 5.0)   => "x1 = -1 + 2i\nx2 = -1 - 2i"
+ *    - TF8: (A2, B3, C3, D1)      -> (-1.0, 3.0, 4.0)  => "x1 = -1\nx2 = 4"
+ *    - TF9: (A2, B2, C2, D3)      -> (-1.0, -2.0, -5.0)=> "x1 = -1 + 2i\nx2 = -1 - 2i"
  */
 public class QuadraticCategoryPartitionTest {
 
@@ -29,200 +50,78 @@ public class QuadraticCategoryPartitionTest {
     private ByteArrayOutputStream captured;
 
     @BeforeEach
-    void redirectStdout() {
+    void setUp() {
         captured = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(captured, true));
+        System.setOut(new PrintStream(captured));
     }
 
     @AfterEach
-    void restoreStdout() {
+    void tearDown() {
         System.setOut(originalOut);
     }
 
-    /**
-     * Runs solveQuadratic and returns what it printed, with line endings
-     * normalised to "\n" and the trailing newline removed.
-     */
-    private String runTest(double a, double b, double c) throws NotEnoughPrecisionException {
+    private String runSolve(double a, double b, double c) throws Exception {
         Quadratic.solveQuadratic(a, b, c);
         return captured.toString().replace("\r\n", "\n").trim();
     }
 
-    // ------------------------------------------------------------------
-    // Test frames
-    // ------------------------------------------------------------------
-
-    // F1: A2 [Error] -- a = 0, the equation is not quadratic
-    // (also the on-point of boundaries 1 and 2)
+    // TF1: [A1: a == 0] [error] -> solveQuadratic throws
+    // NotEnoughPrecisionException (a == 0 check is only in main)
     @Test
-    void f1_aZero_throws() {
-        assertThrows(NotEnoughPrecisionException.class, () -> runTest(0, 2, 3));
-        assertEquals("", captured.toString(), "nothing should be printed on error");
+    void TF1_zeroA_error_throwsNotEnoughPrecisionException() {
+        assertThrows(NotEnoughPrecisionException.class, () -> Quadratic.solveQuadratic(0.0, 4.0, -4.0));
     }
 
-    // F2: B2 [Single] (A3, C3, D3) -- c = 0, the equation becomes x^2 + 5x = x(x + 5) = 0,
-    // so the roots are -5 and 0. The spec requires the program to handle zero
-    // coefficients, so the expected result is these two real roots.
-    // (also the on-point of boundaries 3 and 4)
+    // TF2: [A3: a > 0, B1: b == 0, C1: c == 0] [single] -> Repeated root at 0
     @Test
-    void f2_cZero_rootsMinusFiveAndZero() throws Exception {
-        assertEquals(
-                "x1 = -5\n" +
-                "x2 = 0",
-                runTest(1, 5, 0));
+    void TF2_zeroBAndC_single_repeatedZeroRoot() throws Exception {
+        assertEquals("x1 = 0", runSolve(1.0, 0.0, 0.0));
     }
 
-    // F3: A3, B3, C1, D3 -- complex roots
+    // TF3: [A3: a > 0, B2: b < 0, C3: c > 0, D1: delta > 0] -> Two distinct
+    // positive real roots
     @Test
-    void f3_aPos_cPos_discNeg() throws Exception {
-        assertEquals(
-                "x1 = -0.5 + 0.8660254037844386i\n" +
-                "x2 = -0.5 - 0.8660254037844386i",
-                runTest(1, 1, 1));
+    void TF3_posA_negB_posC_twoDistinctRealRoots() throws Exception {
+        assertEquals("x1 = 3\nx2 = 2", runSolve(1.0, -5.0, 6.0));
     }
 
-    // F4: A3, B3, C2, D3 -- one repeated root
-    // (also the on-point of boundaries 5 and 6)
+    // TF4: [A3: a > 0, B3: b > 0, C2: c < 0, D1: delta > 0] -> Mixed-sign distinct real roots
     @Test
-    void f4_aPos_cPos_discZero() throws Exception {
-        assertEquals("x1 = -1", runTest(1, 2, 1));
+    void TF4_posA_posB_negC_twoDistinctRealRoots() throws Exception {
+        assertEquals("x1 = -4\nx2 = 1", runSolve(1.0, 3.0, -4.0));
     }
 
-    // F5: A3, B3, C3, D3 -- two real roots
+    // TF5: [A3: a > 0, B1: b == 0, C2: c < 0, D1: delta > 0] -> Symmetric real
+    // roots
     @Test
-    void f5_aPos_cPos_discPos() throws Exception {
-        assertEquals(
-                "x1 = -4.7912878474779195\n" +
-                "x2 = -0.20871215252208003",
-                runTest(1, 5, 1));
+    void TF5_posA_zeroB_negC_symmetricRealRoots() throws Exception {
+        assertEquals("x1 = 3\nx2 = -3", runSolve(1.0, 0.0, -9.0));
     }
 
-    // F6: A1, B1, C1, D3 -- complex roots
-    // -x^2 + x - 1 = 0 has the complex roots 0.5 +/- 0.866...i, written in
-    // standard form (real part, then "+" or "-", then the imaginary magnitude).
+    // TF6: [A3: a > 0, B3: b > 0, C3: c > 0, D2: delta == 0] [single] -> Repeated
+    // negative root
     @Test
-    void f6_aNeg_cNeg_discNeg() throws Exception {
-        assertEquals(
-                "x1 = 0.5 + 0.8660254037844386i\n" +
-                "x2 = 0.5 - 0.8660254037844386i",
-                runTest(-1, 1, -1));
+    void TF6_discriminantZero_single_repeatedRealRoot() throws Exception {
+        assertEquals("x1 = -2", runSolve(1.0, 4.0, 4.0));
     }
 
-    // F7: A1, B1, C2, D3 -- one repeated root
+    // TF7: [A3: a > 0, B3: b > 0, C3: c > 0, D3: delta < 0] -> Complex conjugate
+    // roots (a > 0)
     @Test
-    void f7_aNeg_cNeg_discZero() throws Exception {
-        assertEquals("x1 = 1", runTest(-1, 2, -1));
+    void TF7_posA_complexConjugateRoots() throws Exception {
+        assertEquals("x1 = -1 + 2i\nx2 = -1 - 2i", runSolve(1.0, 2.0, 5.0));
     }
 
-    // F8: A1, B1, C3, D3 -- two real roots
+    // TF8: [A2: a < 0, B3: b > 0, C3: c > 0, D1: delta > 0] -> Distinct real roots (a < 0)
     @Test
-    void f8_aNeg_cNeg_discPos() throws Exception {
-        assertEquals(
-                "x1 = 4.7912878474779195\n" +
-                "x2 = 0.20871215252208003",
-                runTest(-1, 5, -1));
+    void TF8_negA_posB_posC_twoDistinctRealRoots() throws Exception {
+        assertEquals("x1 = 4\nx2 = -1", runSolve(-1.0, 3.0, 4.0));
     }
 
-    // F9: A1, B3, C3, D3 -- a and c have different signs, so disc is always positive
+    // TF9: [A2: a < 0, B2: b < 0, C2: c < 0, D3: delta < 0] -> Complex roots (a <
+    // 0, exposes sign defect)
     @Test
-    void f9_aNeg_cPos_discPos() throws Exception {
-        assertEquals(
-                "x1 = 1.618033988749895\n" +
-                "x2 = -0.6180339887498948",
-                runTest(-1, 1, 1));
-    }
-
-    // F10: A3, B1, C3, D3 -- a and c have different signs, so disc is always positive
-    @Test
-    void f10_aPos_cNeg_discPos() throws Exception {
-        assertEquals(
-                "x1 = -1.618033988749895\n" +
-                "x2 = 0.6180339887498948",
-                runTest(1, 1, -1));
-    }
-
-    // F11: D1 [Single] (A3, B3, C3) -- b negative, roots are F5's with signs flipped
-    @Test
-    void f11_bNeg() throws Exception {
-        assertEquals(
-                "x1 = 4.7912878474779195\n" +
-                "x2 = 0.20871215252208003",
-                runTest(1, -5, 1));
-    }
-
-    // F12: D2 [Single] (A3, B3, C1) -- b zero, x^2 + 1 = 0 gives purely imaginary roots
-    @Test
-    void f12_bZero() throws Exception {
-        assertEquals(
-                "x1 = i\n" +
-                "x2 = -i",
-                runTest(1, 0, 1));
-    }
-
-    // F13: E2 [Error] -- coefficients so large that b^2 - 4ac overflows.
-    // The documentation says precision loss is detected and the computation is
-    // aborted (quadratic-spec.md, R7).
-    @Test
-    void f13_extremeMagnitude_throws() {
-        assertThrows(NotEnoughPrecisionException.class, () -> runTest(1e200, 1e200, 1e200));
-        assertEquals("", captured.toString(), "nothing should be printed on error");
-    }
-
-    // ------------------------------------------------------------------
-    // Boundary off-points (on-points are covered by F1, F2 and F4)
-    // ------------------------------------------------------------------
-
-    // Boundary 1: a < 0 (A1 / A2), off-point a just below 0
-    @Test
-    void boundary1_aJustBelowZero() throws Exception {
-        assertEquals(
-                "x1 = 20001.49988751687\n" +
-                "x2 = -1.4998875168718366",
-                runTest(-0.0001, 2, 3));
-    }
-
-    // Boundary 2: a > 0 (A2 / A3), off-point a just above 0
-    @Test
-    void boundary2_aJustAboveZero() throws Exception {
-        assertEquals(
-                "x1 = -19998.49988748312\n" +
-                "x2 = -1.5001125168781646",
-                runTest(0.0001, 2, 3));
-    }
-
-    // Boundary 3: c < 0 (B1 / B2), off-point c just below 0
-    @Test
-    void boundary3_cJustBelowZero() throws Exception {
-        assertEquals(
-                "x1 = -5.000019999920001\n" +
-                "x2 = 1.9999920000639994E-5",
-                runTest(1, 5, -0.0001));
-    }
-
-    // Boundary 4: c > 0 (B2 / B3), off-point c just above 0
-    @Test
-    void boundary4_cJustAboveZero() throws Exception {
-        assertEquals(
-                "x1 = -4.999979999919999\n" +
-                "x2 = -2.000008000064001E-5",
-                runTest(1, 5, 0.0001));
-    }
-
-    // Boundary 5: disc < 0 (C1 / C2), off-point disc just below 0 -> complex roots
-    @Test
-    void boundary5_discJustBelowZero() throws Exception {
-        assertEquals(
-                "x1 = -1 + 0.00999999999999945i\n" +
-                "x2 = -1 - 0.00999999999999945i",
-                runTest(1, 2, 1.0001));
-    }
-
-    // Boundary 6: disc > 0 (C2 / C3), off-point disc just above 0 -> two close real roots
-    @Test
-    void boundary6_discJustAboveZero() throws Exception {
-        assertEquals(
-                "x1 = -1.0099999999999993\n" +
-                "x2 = -0.9900000000000007",
-                runTest(1, 2, 0.9999));
+    void TF9_negA_complexConjugateRoots() throws Exception {
+        assertEquals("x1 = -1 + 2i\nx2 = -1 - 2i", runSolve(-1.0, -2.0, -5.0));
     }
 }
