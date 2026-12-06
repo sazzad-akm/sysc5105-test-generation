@@ -1,12 +1,15 @@
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 // Metamorphic tests for Quadratic.solveQuadratic(a, b, c)
@@ -42,7 +45,8 @@ public class QuadraticMetamorphicTest {
         return roots;
     }
 
-    // Seed tests
+    // Source/Seed Test: Verifies baseline inputs across 3 root categories
+    // (2 distinct real, 1 repeated real, 2 complex) before applying MR1-MR4.
     @Test
     void seed_realComplexAndRepeated() throws Exception {
         assertEquals(2, solveRoots(1.0, -5.0, 6.0).size());
@@ -50,25 +54,30 @@ public class QuadraticMetamorphicTest {
         assertEquals(2, solveRoots(1.0, 2.0, 5.0).size());
     }
 
-    // MR1: Positive scaling p = (k*a, k*b, k*c) preserves roots
+    // MR1 (Positive Scaling): Multiplying all coefficients (a, b, c) by a positive
+    // constant k > 0 produces an equivalent equation with identical roots (no oracle needed).
     @Test
     void mr1_positiveScaling() throws Exception {
         assertEquals(solveRoots(1.0, -5.0, 6.0), solveRoots(3.0, -15.0, 18.0));
     }
 
-    // MR2a: Coefficient negation on real roots preserves roots (ignores x1/x2 swap)
+    // MR2a (Coefficient Negation - Real Roots): Multiplying (a, b, c) by -1 preserves
+    // identical real roots (2, 3) regardless of root ordering.
     @Test
     void mr2a_negationRealRoots() throws Exception {
         assertEquals(solveRoots(1.0, -5.0, 6.0), solveRoots(-1.0, 5.0, -6.0));
     }
-
-    // MR2b: Coefficient negation on complex roots exposes negative imaginary sign defect
+ 
+    // MR2b (Coefficient Negation - Complex Roots): Negating (a, b, c) preserves the
+    // same complex roots (-1 ± 2i), exposing Defect 2 where a < 0 yields "-1 + -2i".    
     @Test
+    @Tag("observed-failure")
     void mr2b_negationComplexRoots() throws Exception {
         assertEquals(solveRoots(1.0, 2.0, 5.0), solveRoots(-1.0, -2.0, -5.0));
     }
 
-    // MR3: Horizontal shift x -> (x - d) shifts all roots by +d
+    // MR3 (Horizontal Shift): Substituting x -> (x - d) transforms (a, b, c) into
+    // (a, b - 2ad, ad^2 - bd + c) and shifts every root r to (r + d).
     @Test
     void mr3_horizontalShift() throws Exception {
         double a = 1.0, b = -5.0, c = 6.0, d = 2.0;
@@ -79,7 +88,8 @@ public class QuadraticMetamorphicTest {
         assertEquals(expected, solveRoots(a, b - 2 * a * d, a * d * d - b * d + c));
     }
 
-    // MR4: Reversed coefficients p = (c, b, a) invert all non-zero roots
+    // MR4 (Reciprocal Roots): Reversing coefficients (a, b, c) -> (c, b, a) inverts
+    // every non-zero root r to 1/r (verified within 1e-6 tolerance for Newton's method).
     @Test
     void mr4_reciprocalRoots() throws Exception {
         Set<String> y = solveRoots(1.0, -5.0, 6.0);

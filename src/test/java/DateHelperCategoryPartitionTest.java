@@ -2,6 +2,7 @@ import com.fastaccess.tfl.helper.DateHelper;
 import com.fastaccess.tfl.helper.DateHelper.DateFormats;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.Locale;
@@ -116,6 +117,7 @@ public class DateHelperCategoryPartitionTest {
 
     // TF9: [O4: old > newDate, N2, F3: D_YYYYMMDDHHMMA, L2: Locale.CANADA] -> exposes default-locale defect
     @Test
+    @Tag("observed-failure")
     void TF9_dateTimeAmPm_canadaLocale_exposesLocaleDefect() {
         Locale.setDefault(Locale.CANADA);
         Long actual = DateHelper.getDaysBetweenTwoDate(

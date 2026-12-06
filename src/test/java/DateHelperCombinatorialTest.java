@@ -1,6 +1,7 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import com.fastaccess.tfl.helper.DateHelper;
@@ -8,19 +9,24 @@ import com.fastaccess.tfl.helper.DateHelper.DateFormats;
 
 public class DateHelperCombinatorialTest {
 
-    // =========================================================================
+ // =========================================================================
     // 2-Way (Pairwise) Test Suite: TC1 - TC9 (Covers all 27 pairs)
     /**
-     * Although DateHelper contains 16 utility methods in total, only three methods accept
-     * 3 independent parameters (old, newDate, dateFormats) suitable for comparing 2-way
-     * (pairwise, 9 tests) against 3-way (full combinatorial, 27 tests) testing:
+     * Although DateHelper contains 16 utility methods in total, only three accept
+     * 3 independent parameters (old, newDate, dateFormats), making them suitable
+     * for comparing 2-way (pairwise, 9 tests) against 3-way (full combinatorial,
+     * 27 tests) testing:
      *   - getDaysBetweenTwoDate(String old, String newDate, DateFormats dateFormats)
      *   - getHoursBetweenTwoDate(String old, String newDate, DateFormats dateFormats)
      *   - getMinutesBetweenTwoDates(String old, String newDate, DateFormats dateFormats)
      *
-     * The remaining methods take 0, 1, or 2 parameters, so they cannot form 3-parameter
-     * triplets for a 2-way vs. 3-way comparison. This suite focuses on getDaysBetweenTwoDate
-     * as the representative 3-parameter method.
+     * The remaining 13 methods take 0, 1, or 2 parameters and cannot form
+     * 3-parameter triplets. Because these three methods share identical parsing
+     * logic, this suite focuses on getDaysBetweenTwoDate as the representative
+     * method using 3 representative values per parameter:
+     *   - old:         {oldEarlier, oldLater, oldInvalid}
+     *   - newDate:     {newSameBase, newShifted, newInvalid}
+     *   - dateFormats: {fmtSlash, fmtMonthName, fmtDashDateTime}
      */
     // =========================================================================
 
@@ -31,6 +37,7 @@ public class DateHelperCombinatorialTest {
     }
 
     @Test
+    @Tag("observed-failure")
     public void TC2_oldEarlier_newShifted_fmtDashDateTime() {
         assertEquals(-8L, DateHelper.getDaysBetweenTwoDate(
                 "2026-05-10, 08:00AM", "2026-05-18, 08:00AM", DateFormats.D_YYYYMMDDHHMMA));
@@ -43,6 +50,7 @@ public class DateHelperCombinatorialTest {
     }
 
     @Test
+    @Tag("observed-failure")
     public void TC4_oldLater_newSameBase_fmtDashDateTime() {
         assertEquals(5L, DateHelper.getDaysBetweenTwoDate(
                 "2026-05-20, 10:00AM", "2026-05-15, 10:00AM", DateFormats.D_YYYYMMDDHHMMA));
@@ -84,6 +92,7 @@ public class DateHelperCombinatorialTest {
     // =========================================================================
 
     @Test
+    @Tag("observed-failure")
     public void TC10_oldEarlier_newSameBase_fmtDashDateTime() {
         assertEquals(-5L, DateHelper.getDaysBetweenTwoDate(
                 "2026-05-10, 08:00AM", "2026-05-15, 08:00AM", DateFormats.D_YYYYMMDDHHMMA));
@@ -138,6 +147,7 @@ public class DateHelperCombinatorialTest {
     }
 
     @Test
+    @Tag("observed-failure")
     public void TC19_oldLater_newShifted_fmtDashDateTime() {
         assertEquals(7L, DateHelper.getDaysBetweenTwoDate(
                 "2026-05-25, 10:00AM", "2026-05-18, 10:00AM", DateFormats.D_YYYYMMDDHHMMA));

@@ -5,6 +5,7 @@ import com.fastaccess.tfl.helper.DateHelper.DateFormats;
 import java.util.Locale;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 // Metamorphic tests for DateHelper.getDaysBetweenTwoDate(old, newDate, dateFormats)
@@ -65,6 +66,7 @@ public class DateHelperMetamorphicTest {
 
     // MR4b: Format equivalence under Locale.CANADA exposes AM/PM parsing bug
     @Test
+    @Tag("observed-failure")
     void mr4b_formatEquivalenceCanada() {
         Locale.setDefault(Locale.CANADA);
         Long y = DateHelper.getDaysBetweenTwoDate("10/05/2026", "17/05/2026", DateFormats.S_DDMMYYYY);

@@ -6,6 +6,7 @@ import java.io.PrintStream;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -74,6 +75,7 @@ public class QuadraticCategoryPartitionTest {
 
     // TF2: [A3: a > 0, B1: b == 0, C1: c == 0] [single] -> Repeated root at 0
     @Test
+    @Tag("observed-failure")
     void TF2_zeroBAndC_single_repeatedZeroRoot() throws Exception {
         assertEquals("x1 = 0", runSolve(1.0, 0.0, 0.0));
     }
@@ -121,6 +123,7 @@ public class QuadraticCategoryPartitionTest {
     // TF9: [A2: a < 0, B2: b < 0, C2: c < 0, D3: delta < 0] -> Complex roots (a <
     // 0, exposes sign defect)
     @Test
+    @Tag("observed-failure")
     void TF9_negA_complexConjugateRoots() throws Exception {
         assertEquals("x1 = -1 + 2i\nx2 = -1 - 2i", runSolve(-1.0, -2.0, -5.0));
     }
