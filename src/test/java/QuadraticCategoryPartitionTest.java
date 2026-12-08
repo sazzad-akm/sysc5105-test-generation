@@ -39,9 +39,9 @@ import org.junit.jupiter.api.Test;
  *    - TF2: (A3, B1, C1) [single] -> (1.0, 0.0, 0.0)   => "x1 = 0"
  *    - TF3: (A3, B2, C3, D1)      -> (1.0, -5.0, 6.0)  => "x1 = 3\nx2 = 2"
  *    - TF4: (A3, B3, C2, D1)      -> (1.0, 3.0, -4.0)  => "x1 = 1\nx2 = -4"
- *    - TF5: (A3, B1, C2, D1)      -> (1.0, 0.0, -9.0)  => "x1 = 3\nx2 = -3"
+ *    - TF5: (A3, B1, C2, D1)      -> (2.0, 0.0, -18.0)  => "x1 = 3\nx2 = -3"
  *    - TF6: (A3, B3, C3, D2) [single] -> (1.0, 4.0, 4.0) => "x1 = -2"
- *    - TF7: (A3, B3, C3, D3)      -> (1.0, 2.0, 5.0)   => "x1 = -1 + 2i\nx2 = -1 - 2i"
+ *    - TF7: (A3, B3, C3, D3)      -> (2.0, 4.0, 10.0)   => "x1 = -1 + 2i\nx2 = -1 - 2i"
  *    - TF8: (A2, B3, C3, D1)      -> (-1.0, 3.0, 4.0)  => "x1 = -1\nx2 = 4"
  *    - TF9: (A2, B2, C2, D3)      -> (-1.0, -2.0, -5.0)=> "x1 = -1 + 2i\nx2 = -1 - 2i"
  */
@@ -93,11 +93,11 @@ public class QuadraticCategoryPartitionTest {
         assertEquals("x1 = -4\nx2 = 1", runSolve(1.0, 3.0, -4.0));
     }
 
-    // TF5: [A3: a > 0, B1: b == 0, C2: c < 0, D1: delta > 0] -> Symmetric real
-    // roots
+    // TF5: [A3: a > 0, B1: b == 0, C2: c < 0, D1: delta > 0] -> Symmetric real roots
+    // Mutant was alive for a:1 b:0 c:-9; then changed(scaled) to 2 0 -18 that kill the mutant but doen't change the result.  
     @Test
     void TF5_posA_zeroB_negC_symmetricRealRoots() throws Exception {
-        assertEquals("x1 = 3\nx2 = -3", runSolve(1.0, 0.0, -9.0));
+        assertEquals("x1 = 3\nx2 = -3", runSolve(2.0, 0.0, -18.0));
     }
 
     // TF6: [A3: a > 0, B3: b > 0, C3: c > 0, D2: delta == 0] [single] -> Repeated
@@ -108,10 +108,10 @@ public class QuadraticCategoryPartitionTest {
     }
 
     // TF7: [A3: a > 0, B3: b > 0, C3: c > 0, D3: delta < 0] -> Complex conjugate
-    // roots (a > 0)
+    // roots (a > 0) // Mutant was alive for a:1 b:2 c:5; then changed(scaled) to 2 4 10 that kill the mutant but doen't change the result.  
     @Test
     void TF7_posA_complexConjugateRoots() throws Exception {
-        assertEquals("x1 = -1 + 2i\nx2 = -1 - 2i", runSolve(1.0, 2.0, 5.0));
+        assertEquals("x1 = -1 + 2i\nx2 = -1 - 2i", runSolve(2.0, 4.0, 10.0));
     }
 
     // TF8: [A2: a < 0, B3: b > 0, C3: c > 0, D1: delta > 0] -> Distinct real roots (a < 0)

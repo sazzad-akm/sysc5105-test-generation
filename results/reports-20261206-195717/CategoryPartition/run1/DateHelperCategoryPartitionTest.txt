@@ -1,0 +1,61 @@
+-------------------------------------------------------------------------------
+Test set: DateHelperCategoryPartitionTest
+-------------------------------------------------------------------------------
+Tests run: 21, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.102 s <<< FAILURE! -- in DateHelperCategoryPartitionTest
+DateHelperCategoryPartitionTest.TF18_minutes_earlierOldDate_slashFormat_returnsNegativeDiff -- Time elapsed: 0.026 s
+DateHelperCategoryPartitionTest.TF21_minutes_dateTimeAmPm_canadaLocale_returnsPositiveDiff -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <30> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCategoryPartitionTest.TF21_minutes_dateTimeAmPm_canadaLocale_returnsPositiveDiff(DateHelperCategoryPartitionTest.java:246)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF16_minutes_invalidNewDate_error_returnsNull -- Time elapsed: 0.003 s
+DateHelperCategoryPartitionTest.TF13_hours_laterOldDate_monthNameFormat_returnsPositiveDiff -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.TF3_formatMismatch_error_returnsNull -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.TF11_hours_sameDates_single_returnsZero -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF1_invalidOldDate_error_returnsNull -- Time elapsed: 0.003 s
+DateHelperCategoryPartitionTest.TF7_leapYearBoundary_monthNameFormat_returnsNegativeTwo -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF9_dateTimeAmPm_canadaLocale_exposesLocaleDefect -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <5> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCategoryPartitionTest.TF9_dateTimeAmPm_canadaLocale_exposesLocaleDefect(DateHelperCategoryPartitionTest.java:147)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF5_earlierOldDate_slashFormat_returnsNegativeDiff -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF8_dateTimeAmPm_usLocale_returnsNegativeEight -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF12_hours_earlierOldDate_slashFormat_returnsNegativeDiff -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF15_hours_dateTimeAmPm_canadaLocale_returnsPositiveDiff -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <120> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCategoryPartitionTest.TF15_hours_dateTimeAmPm_canadaLocale_returnsPositiveDiff(DateHelperCategoryPartitionTest.java:197)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF6_laterOldDate_monthNameFormat_returnsPositiveDiff -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF2_invalidNewDate_error_returnsNull -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.TF17_minutes_sameDates_single_returnsZero -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.TF20_minutes_sameHour_usLocale_returnsNegativeFortyFive -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF19_minutes_leapYearBoundary_monthNameFormat_returnsPositiveDiff -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF14_hours_sameDayAmToPm_usLocale_returnsNegativeTwo -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF4_sameDates_single_returnsZero -- Time elapsed: 0 s
+DateHelperCategoryPartitionTest.TF10_hours_invalidOldDate_error_returnsNull -- Time elapsed: 0.001 s

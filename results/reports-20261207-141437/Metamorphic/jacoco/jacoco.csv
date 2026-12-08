@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+project2,default,NotEnoughPrecisionException,7,0,0,0,2,0,2,0,2,0
+project2,default,Quadratic,122,197,12,22,38,35,10,14,3,4
+project2,com.fastaccess.tfl.helper,DateHelper,192,110,2,0,47,22,13,5,12,5
+project2,com.fastaccess.tfl.helper,DateHelper.DateFormats,0,499,0,0,0,24,0,3,0,3

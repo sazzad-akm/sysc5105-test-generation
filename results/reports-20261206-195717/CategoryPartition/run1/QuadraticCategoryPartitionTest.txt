@@ -1,0 +1,36 @@
+-------------------------------------------------------------------------------
+Test set: QuadraticCategoryPartitionTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.034 s <<< FAILURE! -- in QuadraticCategoryPartitionTest
+QuadraticCategoryPartitionTest.TF8_negA_posB_posC_twoDistinctRealRoots -- Time elapsed: 0.017 s
+QuadraticCategoryPartitionTest.TF2_zeroBAndC_single_repeatedZeroRoot -- Time elapsed: 0.002 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCategoryPartitionTest.runSolve(QuadraticCategoryPartitionTest.java:65)
+	at QuadraticCategoryPartitionTest.TF2_zeroBAndC_single_repeatedZeroRoot(QuadraticCategoryPartitionTest.java:80)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCategoryPartitionTest.TF1_zeroA_error_throwsNotEnoughPrecisionException -- Time elapsed: 0.002 s
+QuadraticCategoryPartitionTest.TF6_discriminantZero_single_repeatedRealRoot -- Time elapsed: 0.001 s
+QuadraticCategoryPartitionTest.TF4_posA_posB_negC_twoDistinctRealRoots -- Time elapsed: 0.001 s
+QuadraticCategoryPartitionTest.TF5_posA_zeroB_negC_symmetricRealRoots -- Time elapsed: 0.001 s
+QuadraticCategoryPartitionTest.TF9_negA_complexConjugateRoots -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = -1 + 2i
+x2 = -1 - 2i> but was: <x1 = -1 + -2i
+x2 = -1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCategoryPartitionTest.TF9_negA_complexConjugateRoots(QuadraticCategoryPartitionTest.java:128)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCategoryPartitionTest.TF3_posA_negB_posC_twoDistinctRealRoots -- Time elapsed: 0.001 s
+QuadraticCategoryPartitionTest.TF7_posA_complexConjugateRoots -- Time elapsed: 0.001 s

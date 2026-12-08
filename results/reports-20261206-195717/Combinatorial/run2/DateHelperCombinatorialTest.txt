@@ -1,0 +1,229 @@
+-------------------------------------------------------------------------------
+Test set: DateHelperCombinatorialTest
+-------------------------------------------------------------------------------
+Tests run: 81, Failures: 12, Errors: 0, Skipped: 0, Time elapsed: 0.178 s <<< FAILURE! -- in DateHelperCombinatorialTest
+DateHelperCombinatorialTest.TC11_oldEarlier_newSameBase_fmtMonthName -- Time elapsed: 0.016 s
+DateHelperCombinatorialTest.TC23_oldInvalid_newSameBase_fmtDashDateTime -- Time elapsed: 0.003 s
+DateHelperCombinatorialTest.TC71_minutes_oldLater_newInvalid_fmtMonthName -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC21_oldLater_newInvalid_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC72_minutes_oldLater_newInvalid_fmtDashDateTime -- Time elapsed: 0.004 s
+DateHelperCombinatorialTest.TC52_hours_oldInvalid_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC7_oldInvalid_newSameBase_fmtMonthName -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC42_hours_oldLater_newShifted_fmtDashDateTime -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <168> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC42_hours_oldLater_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:302)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC4_oldLater_newSameBase_fmtDashDateTime -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <5> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC4_oldLater_newSameBase_fmtDashDateTime(DateHelperCombinatorialTest.java:57)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC1_oldEarlier_newSameBase_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC16_oldLater_newSameBase_fmtSlash -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC14_oldEarlier_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC13_oldEarlier_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC80_minutes_oldInvalid_newInvalid_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC41_hours_oldLater_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC26_oldInvalid_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC24_oldInvalid_newShifted_fmtDashDateTime -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC47_hours_oldInvalid_newSameBase_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC18_oldLater_newShifted_fmtSlash -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC25_oldInvalid_newShifted_fmtMonthName -- Time elapsed: 0.003 s
+DateHelperCombinatorialTest.TC73_minutes_oldInvalid_newSameBase_fmtSlash -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC76_minutes_oldInvalid_newShifted_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC2_oldEarlier_newShifted_fmtDashDateTime -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-8> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC2_oldEarlier_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:44)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC66_minutes_oldLater_newSameBase_fmtDashDateTime -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <7200> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC66_minutes_oldLater_newSameBase_fmtDashDateTime(DateHelperCombinatorialTest.java:455)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC78_minutes_oldInvalid_newShifted_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC43_hours_oldLater_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC53_hours_oldInvalid_newInvalid_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC31_hours_oldEarlier_newShifted_fmtSlash -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC57_minutes_oldEarlier_newSameBase_fmtDashDateTime -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-7200> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC57_minutes_oldEarlier_newSameBase_fmtDashDateTime(DateHelperCombinatorialTest.java:399)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC81_minutes_oldInvalid_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC58_minutes_oldEarlier_newShifted_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC60_minutes_oldEarlier_newShifted_fmtDashDateTime -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-11520> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC60_minutes_oldEarlier_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:418)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC62_minutes_oldEarlier_newInvalid_fmtMonthName -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC30_hours_oldEarlier_newSameBase_fmtDashDateTime -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-120> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC30_hours_oldEarlier_newSameBase_fmtDashDateTime(DateHelperCombinatorialTest.java:227)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC77_minutes_oldInvalid_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC36_hours_oldEarlier_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC67_minutes_oldLater_newShifted_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC37_hours_oldLater_newSameBase_fmtSlash -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC65_minutes_oldLater_newSameBase_fmtMonthName -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC29_hours_oldEarlier_newSameBase_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC69_minutes_oldLater_newShifted_fmtDashDateTime -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <10080> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC69_minutes_oldLater_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:474)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC48_hours_oldInvalid_newSameBase_fmtDashDateTime -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC35_hours_oldEarlier_newInvalid_fmtMonthName -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC39_hours_oldLater_newSameBase_fmtDashDateTime -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <120> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC39_hours_oldLater_newSameBase_fmtDashDateTime(DateHelperCombinatorialTest.java:283)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC5_oldLater_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC79_minutes_oldInvalid_newInvalid_fmtSlash -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC64_minutes_oldLater_newSameBase_fmtSlash -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC10_oldEarlier_newSameBase_fmtDashDateTime -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-5> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC10_oldEarlier_newSameBase_fmtDashDateTime(DateHelperCombinatorialTest.java:99)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC55_minutes_oldEarlier_newSameBase_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC20_oldLater_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC3_oldEarlier_newInvalid_fmtMonthName -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC56_minutes_oldEarlier_newSameBase_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC59_minutes_oldEarlier_newShifted_fmtMonthName -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC33_hours_oldEarlier_newShifted_fmtDashDateTime -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-192> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC33_hours_oldEarlier_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:246)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC15_oldEarlier_newInvalid_fmtDashDateTime -- Time elapsed: 0.003 s
+DateHelperCombinatorialTest.TC6_oldLater_newInvalid_fmtSlash -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC22_oldInvalid_newSameBase_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC46_hours_oldInvalid_newSameBase_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC34_hours_oldEarlier_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC49_hours_oldInvalid_newShifted_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC38_hours_oldLater_newSameBase_fmtMonthName -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC27_oldInvalid_newInvalid_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC75_minutes_oldInvalid_newSameBase_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC54_hours_oldInvalid_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC50_hours_oldInvalid_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC61_minutes_oldEarlier_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC70_minutes_oldLater_newInvalid_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC68_minutes_oldLater_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC45_hours_oldLater_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC8_oldInvalid_newShifted_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC63_minutes_oldEarlier_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC44_hours_oldLater_newInvalid_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC28_hours_oldEarlier_newSameBase_fmtSlash -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC40_hours_oldLater_newShifted_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC17_oldLater_newSameBase_fmtMonthName -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC32_hours_oldEarlier_newShifted_fmtMonthName -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC9_oldInvalid_newInvalid_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC74_minutes_oldInvalid_newSameBase_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC19_oldLater_newShifted_fmtDashDateTime -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <7> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC19_oldLater_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:154)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCombinatorialTest.TC51_hours_oldInvalid_newShifted_fmtDashDateTime -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC12_oldEarlier_newShifted_fmtSlash -- Time elapsed: 0 s

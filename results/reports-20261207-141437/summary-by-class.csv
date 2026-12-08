@@ -1,0 +1,7 @@
+"Technique","Class","Runs","Tests","NotPassing","AvgSec","MinSec","MaxSec"
+"CategoryPartition","DateHelperCategoryPartitionTest","5","22","5","0.1108","0.101","0.128"
+"CategoryPartition","QuadraticCategoryPartitionTest","5","9","2","0.0234","0.02","0.028"
+"Combinatorial","DateHelperCombinatorialTest","5","18","1","0.0854","0.077","0.105"
+"Combinatorial","QuadraticCombinatorialTest","5","27","9","0.0516","0.047","0.058"
+"Metamorphic","DateHelperMetamorphicTest","5","16","2","0.0782","0.064","0.088"
+"Metamorphic","QuadraticMetamorphicTest","5","10","1","0.0328","0.028","0.036"

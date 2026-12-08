@@ -87,12 +87,14 @@ public class QuadraticCombinatorialTest {
         assertThrows(Exception.class, () -> runTest(0, 2, -6));
     }
 
+    // Mutants were alive for a:1 b:-5 c:6; then changed to 2 -4 10 (same sign blocks, a != 1, b != 0,
+    // complex roots) that kill the mutants. The expected result changes because the roots are now complex.
     @Test
     void TC7_aPos_bNeg_cPos() throws NotEnoughPrecisionException {
         assertEquals(
-                "x1 = 3\n" +
-                        "x2 = 2",
-                runTest(1, -5, 6));
+                "x1 = 1 + 2i\n" +
+                        "x2 = 1 - 2i",
+                runTest(2, -4, 10));
     }
 
     @Test
@@ -255,12 +257,13 @@ public class QuadraticCombinatorialTest {
                 runTest(1, 3, -4));
     }
 
+    // Mutants were alive for a:1 b:5 c:6; then changed to 2 8 8 (same sign blocks, a != 1,
+    // discriminant = 0) that kill the mutants. The expected result changes to one repeated root.
     @Test
     void TC27_aPos_bPos_cPos() throws NotEnoughPrecisionException {
         assertEquals(
-                "x1 = -3\n" +
-                        "x2 = -2",
-                runTest(1, 5, 6));
+                "x1 = -2",
+                runTest(2, 8, 8));
     }
 
 }

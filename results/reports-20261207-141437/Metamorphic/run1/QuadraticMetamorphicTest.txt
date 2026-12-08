@@ -1,0 +1,26 @@
+-------------------------------------------------------------------------------
+Test set: QuadraticMetamorphicTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.036 s <<< FAILURE! -- in QuadraticMetamorphicTest
+QuadraticMetamorphicTest.mr3b_horizontalShiftComplexRoots -- Time elapsed: 0.019 s
+QuadraticMetamorphicTest.mr3c_horizontalShiftWidelySeparatedRoots -- Time elapsed: 0.003 s
+QuadraticMetamorphicTest.mr1_positiveScaling -- Time elapsed: 0.001 s
+QuadraticMetamorphicTest.mr4_reciprocalRoots -- Time elapsed: 0.005 s
+QuadraticMetamorphicTest.mr2b_negationComplexRoots -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <[-1 + 2i, -1 - 2i]> but was: <[-1 + -2i, -1 - -2i]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticMetamorphicTest.mr2b_negationComplexRoots(QuadraticMetamorphicTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticMetamorphicTest.mr3_horizontalShift -- Time elapsed: 0.001 s
+QuadraticMetamorphicTest.mr5_rootScalingComplexRoots -- Time elapsed: 0.001 s
+QuadraticMetamorphicTest.seed_realComplexAndRepeated -- Time elapsed: 0 s
+QuadraticMetamorphicTest.mr2a_negationRealRoots -- Time elapsed: 0 s
+QuadraticMetamorphicTest.mr1b_positiveScalingComplexRoots -- Time elapsed: 0 s

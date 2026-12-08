@@ -1,0 +1,34 @@
+-------------------------------------------------------------------------------
+Test set: DateHelperCombinatorialTest
+-------------------------------------------------------------------------------
+Tests run: 18, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.105 s <<< FAILURE! -- in DateHelperCombinatorialTest
+DateHelperCombinatorialTest.CC1_fromIso_toSlash_ordinary -- Time elapsed: 0.027 s
+DateHelperCombinatorialTest.CC2_fromIso_toIso_leapDay -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.CC9_fromMonthName_toMonthName_leapDay -- Time elapsed: 0 s
+DateHelperCombinatorialTest.CC8_fromMonthName_toIso_ordinary -- Time elapsed: 0 s
+DateHelperCombinatorialTest.CC6_fromSlash_toMonthName_ordinary -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC1_oldEarlier_newSameBase_fmtSlash -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC76_minutes_oldInvalid_newShifted_fmtSlash -- Time elapsed: 0.005 s
+DateHelperCombinatorialTest.CC5_fromSlash_toIso_yearEnd -- Time elapsed: 0 s
+DateHelperCombinatorialTest.TC43_hours_oldLater_newInvalid_fmtSlash -- Time elapsed: 0.003 s
+DateHelperCombinatorialTest.TC65_minutes_oldLater_newSameBase_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC48_hours_oldInvalid_newSameBase_fmtDashDateTime -- Time elapsed: 0.003 s
+DateHelperCombinatorialTest.CC4_fromSlash_toSlash_leapDay -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.CC7_fromMonthName_toSlash_yearEnd -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC27_oldInvalid_newInvalid_fmtMonthName -- Time elapsed: 0.002 s
+DateHelperCombinatorialTest.TC63_minutes_oldEarlier_newInvalid_fmtDashDateTime -- Time elapsed: 0.004 s
+DateHelperCombinatorialTest.CC3_fromIso_toMonthName_yearEnd -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC32_hours_oldEarlier_newShifted_fmtMonthName -- Time elapsed: 0.001 s
+DateHelperCombinatorialTest.TC19_oldLater_newShifted_fmtDashDateTime -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <7> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCombinatorialTest.TC19_oldLater_newShifted_fmtDashDateTime(DateHelperCombinatorialTest.java:114)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+

@@ -1,0 +1,4 @@
+"Technique","Runs","Tests","NotPassing","AvgSec","MinSec","MaxSec","AvgMsPerTest"
+"CategoryPartition","5","31","7","0.1342","0.121","0.155","4.329"
+"Combinatorial","5","45","10","0.137","0.129","0.152","3.044"
+"Metamorphic","5","26","3","0.111","0.098","0.124","4.269"

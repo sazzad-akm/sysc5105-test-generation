@@ -1,0 +1,44 @@
+-------------------------------------------------------------------------------
+Test set: DateHelperMetamorphicTest
+-------------------------------------------------------------------------------
+Tests run: 16, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.083 s <<< FAILURE! -- in DateHelperMetamorphicTest
+DateHelperMetamorphicTest.mr8_minutesTimeShift -- Time elapsed: 0.024 s
+DateHelperMetamorphicTest.mr9_hoursAdditivity -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mrC1_roundTrip -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr4a_formatEquivalenceUS -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr1_antiSymmetry -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr2_additiveDateShift -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr3_transitivity -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mrC2_pathIndependence -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr7_hoursAntiSymmetry -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr4b_formatEquivalenceCanada -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-7> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:656)
+	at DateHelperMetamorphicTest.mr4b_formatEquivalenceCanada(DateHelperMetamorphicTest.java:141)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperMetamorphicTest.mrC4_roundTripImpossibleDate -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2023-02-29> but was: <2023-03-01>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at DateHelperMetamorphicTest.mrC4_roundTripImpossibleDate(DateHelperMetamorphicTest.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperMetamorphicTest.mr5_hoursEqualsDaysTimes24 -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mrC3_daysBetweenPreservedByConversion -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.seed_conversion -- Time elapsed: 0 s
+DateHelperMetamorphicTest.mr6_minutesEqualsHoursTimes60 -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.seed_validInputs -- Time elapsed: 0.001 s

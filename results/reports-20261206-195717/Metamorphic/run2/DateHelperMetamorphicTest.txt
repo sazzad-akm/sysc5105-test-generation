@@ -1,0 +1,27 @@
+-------------------------------------------------------------------------------
+Test set: DateHelperMetamorphicTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.084 s <<< FAILURE! -- in DateHelperMetamorphicTest
+DateHelperMetamorphicTest.mr8_minutesTimeShift -- Time elapsed: 0.031 s
+DateHelperMetamorphicTest.mr9_hoursAdditivity -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr4a_formatEquivalenceUS -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr1_antiSymmetry -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr2_additiveDateShift -- Time elapsed: 0 s
+DateHelperMetamorphicTest.mr3_transitivity -- Time elapsed: 0 s
+DateHelperMetamorphicTest.mr7_hoursAntiSymmetry -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr4b_formatEquivalenceCanada -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-7> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:656)
+	at DateHelperMetamorphicTest.mr4b_formatEquivalenceCanada(DateHelperMetamorphicTest.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperMetamorphicTest.mr5_hoursEqualsDaysTimes24 -- Time elapsed: 0.001 s
+DateHelperMetamorphicTest.mr6_minutesEqualsHoursTimes60 -- Time elapsed: 0 s
+DateHelperMetamorphicTest.seed_validInputs -- Time elapsed: 0.001 s

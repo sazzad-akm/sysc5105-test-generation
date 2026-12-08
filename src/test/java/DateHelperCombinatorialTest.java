@@ -1,6 +1,8 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import java.util.Locale;
+
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -9,25 +11,93 @@ import com.fastaccess.tfl.helper.DateHelper.DateFormats;
 
 public class DateHelperCombinatorialTest {
 
- // =========================================================================
-    // 2-Way (Pairwise) Test Suite: TC1 - TC9 (Covers all 27 pairs)
-    /**
-     * Although DateHelper contains 16 utility methods in total, only three accept
-     * 3 independent parameters (old, newDate, dateFormats), making them suitable
-     * for comparing 2-way (pairwise, 9 tests) against 3-way (full combinatorial,
-     * 27 tests) testing:
-     *   - getDaysBetweenTwoDate(String old, String newDate, DateFormats dateFormats)
-     *   - getHoursBetweenTwoDate(String old, String newDate, DateFormats dateFormats)
-     *   - getMinutesBetweenTwoDates(String old, String newDate, DateFormats dateFormats)
-     *
-     * The remaining 13 methods take 0, 1, or 2 parameters and cannot form
-     * 3-parameter triplets. Because these three methods share identical parsing
-     * logic, this suite focuses on getDaysBetweenTwoDate as the representative
-     * method using 3 representative values per parameter:
-     *   - old:         {oldEarlier, oldLater, oldInvalid}
-     *   - newDate:     {newSameBase, newShifted, newInvalid}
-     *   - dateFormats: {fmtSlash, fmtMonthName, fmtDashDateTime}
-     */
+    // =========================================================================
+    // PART A: Date format conversion (the case study: "Convert dates between
+    // different formats (YYYY-MM-DD to DD/MM/YYYY)").
+    // A conversion is parseDate(date, from) followed by getDesiredFormat(to, result).
+    //
+    // Combinatorial model (3 parameters x 3 values each):
+    //   - from (source format): {iso "yyyy-MM-dd", slash "dd/MM/yyyy", monthName "dd-MMM-yyyy"}
+    //   - to   (target format): {slash, iso, monthName}
+    //   - date (value):         {ordinary 15 Mar 2024, leapDay 29 Feb 2024, yearEnd 31 Dec 2025}
+    //   Locale is fixed to Locale.US for these tests (month names depend on the locale;
+    //   the locale is modelled in the Category-Partition suite).
+    //
+    // Test set: 2-way (pairwise), CC1 - CC9 cover all 27 pairs (3 x 3 x 3 pairs)
+    //   instead of all 3^3 = 27 combinations.
+    // =========================================================================
+
+    // Converts a date from one format to another under Locale.US
+    private static String convert(String date, DateFormats from, DateFormats to) {
+        Locale saved = Locale.getDefault();
+        Locale.setDefault(Locale.US);
+        try {
+            return DateHelper.getDesiredFormat(to, DateHelper.parseDate(date, from));
+        } finally {
+            Locale.setDefault(saved);
+        }
+    }
+
+    @Test
+    public void CC1_fromIso_toSlash_ordinary() {
+        assertEquals("15/03/2024", convert("2024-03-15", DateFormats.D_YYYYMMDD, DateFormats.S_DDMMYYYY));
+    }
+
+    @Test
+    public void CC2_fromIso_toIso_leapDay() {
+        assertEquals("2024-02-29", convert("2024-02-29", DateFormats.D_YYYYMMDD, DateFormats.D_YYYYMMDD));
+    }
+
+    @Test
+    public void CC3_fromIso_toMonthName_yearEnd() {
+        assertEquals("31-Dec-2025", convert("2025-12-31", DateFormats.D_YYYYMMDD, DateFormats.D_DDMMYYYY_N));
+    }
+
+    @Test
+    public void CC4_fromSlash_toSlash_leapDay() {
+        assertEquals("29/02/2024", convert("29/02/2024", DateFormats.S_DDMMYYYY, DateFormats.S_DDMMYYYY));
+    }
+
+    @Test
+    public void CC5_fromSlash_toIso_yearEnd() {
+        assertEquals("2025-12-31", convert("31/12/2025", DateFormats.S_DDMMYYYY, DateFormats.D_YYYYMMDD));
+    }
+
+    @Test
+    public void CC6_fromSlash_toMonthName_ordinary() {
+        assertEquals("15-Mar-2024", convert("15/03/2024", DateFormats.S_DDMMYYYY, DateFormats.D_DDMMYYYY_N));
+    }
+
+    @Test
+    public void CC7_fromMonthName_toSlash_yearEnd() {
+        assertEquals("31/12/2025", convert("31-Dec-2025", DateFormats.D_DDMMYYYY_N, DateFormats.S_DDMMYYYY));
+    }
+
+    @Test
+    public void CC8_fromMonthName_toIso_ordinary() {
+        assertEquals("2024-03-15", convert("15-Mar-2024", DateFormats.D_DDMMYYYY_N, DateFormats.D_YYYYMMDD));
+    }
+
+    @Test
+    public void CC9_fromMonthName_toMonthName_leapDay() {
+        assertEquals("29-Feb-2024", convert("29-Feb-2024", DateFormats.D_DDMMYYYY_N, DateFormats.D_DDMMYYYY_N));
+    }
+
+    // =========================================================================
+    // PART B: Days / hours / minutes between two dates.
+    // Combinatorial model (4 parameters x 3 values each):
+    //   - old:         {oldEarlier, oldLater, oldInvalid}
+    //   - newDate:     {newSameBase, newShifted, newInvalid}
+    //   - dateFormats: {fmtSlash, fmtMonthName, fmtDashDateTime}
+    //   - method:      {days, hours, minutes}
+    //       days    = getDaysBetweenTwoDate(String old, String newDate, DateFormats dateFormats)
+    //       hours   = getHoursBetweenTwoDate(String old, String newDate, DateFormats dateFormats)
+    //       minutes = getMinutesBetweenTwoDates(String old, String newDate, DateFormats dateFormats)
+    //   Locale is NOT fixed here (runs with the machine default locale).
+    //
+    // Test set: 2-way (pairwise) over all 4 parameters: 9 tests (L9 orthogonal
+    //   array) cover all 54 pairs instead of all 3^4 = 81 combinations.
+    //   Expected: days as given; hours = days x 24; minutes = days x 1440; invalid date -> null
     // =========================================================================
 
     @Test
@@ -38,166 +108,51 @@ public class DateHelperCombinatorialTest {
 
     @Test
     @Tag("observed-failure")
-    public void TC2_oldEarlier_newShifted_fmtDashDateTime() {
-        assertEquals(-8L, DateHelper.getDaysBetweenTwoDate(
-                "2026-05-10, 08:00AM", "2026-05-18, 08:00AM", DateFormats.D_YYYYMMDDHHMMA));
-    }
-
-    @Test
-    public void TC3_oldEarlier_newInvalid_fmtMonthName() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "10-May-2026", "bad-date", DateFormats.D_DDMMYYYY_N));
-    }
-
-    @Test
-    @Tag("observed-failure")
-    public void TC4_oldLater_newSameBase_fmtDashDateTime() {
-        assertEquals(5L, DateHelper.getDaysBetweenTwoDate(
-                "2026-05-20, 10:00AM", "2026-05-15, 10:00AM", DateFormats.D_YYYYMMDDHHMMA));
-    }
-
-    @Test
-    public void TC5_oldLater_newShifted_fmtMonthName() {
-        assertEquals(7L, DateHelper.getDaysBetweenTwoDate(
-                "25-May-2026", "18-May-2026", DateFormats.D_DDMMYYYY_N));
-    }
-
-    @Test
-    public void TC6_oldLater_newInvalid_fmtSlash() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "20/05/2026", "bad-date", DateFormats.S_DDMMYYYY));
-    }
-
-    @Test
-    public void TC7_oldInvalid_newSameBase_fmtMonthName() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "15-May-2026", DateFormats.D_DDMMYYYY_N));
-    }
-
-    @Test
-    public void TC8_oldInvalid_newShifted_fmtSlash() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "18/05/2026", DateFormats.S_DDMMYYYY));
-    }
-
-    @Test
-    public void TC9_oldInvalid_newInvalid_fmtDashDateTime() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "bad-date", DateFormats.D_YYYYMMDDHHMMA));
-    }
-
-    // =========================================================================
-    // PART 2: 3-WAY (FULL COMBINATORIAL) EXTENSION (TC10 - TC27)
-    // Completes all 3^3 = 27 combinations
-    // =========================================================================
-
-    @Test
-    @Tag("observed-failure")
-    public void TC10_oldEarlier_newSameBase_fmtDashDateTime() {
-        assertEquals(-5L, DateHelper.getDaysBetweenTwoDate(
-                "2026-05-10, 08:00AM", "2026-05-15, 08:00AM", DateFormats.D_YYYYMMDDHHMMA));
-    }
-
-    @Test
-    public void TC11_oldEarlier_newSameBase_fmtMonthName() {
-        assertEquals(-5L, DateHelper.getDaysBetweenTwoDate(
-                "10-May-2026", "15-May-2026", DateFormats.D_DDMMYYYY_N));
-    }
-
-    @Test
-    public void TC12_oldEarlier_newShifted_fmtSlash() {
-        assertEquals(-8L, DateHelper.getDaysBetweenTwoDate(
-                "10/05/2026", "18/05/2026", DateFormats.S_DDMMYYYY));
-    }
-
-    @Test
-    public void TC13_oldEarlier_newShifted_fmtMonthName() {
-        assertEquals(-8L, DateHelper.getDaysBetweenTwoDate(
-                "10-May-2026", "18-May-2026", DateFormats.D_DDMMYYYY_N));
-    }
-
-    @Test
-    public void TC14_oldEarlier_newInvalid_fmtSlash() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "10/05/2026", "bad-date", DateFormats.S_DDMMYYYY));
-    }
-
-    @Test
-    public void TC15_oldEarlier_newInvalid_fmtDashDateTime() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "2026-05-10, 08:00AM", "bad-date", DateFormats.D_YYYYMMDDHHMMA));
-    }
-
-    @Test
-    public void TC16_oldLater_newSameBase_fmtSlash() {
-        assertEquals(5L, DateHelper.getDaysBetweenTwoDate(
-                "20/05/2026", "15/05/2026", DateFormats.S_DDMMYYYY));
-    }
-
-    @Test
-    public void TC17_oldLater_newSameBase_fmtMonthName() {
-        assertEquals(5L, DateHelper.getDaysBetweenTwoDate(
-                "20-May-2026", "15-May-2026", DateFormats.D_DDMMYYYY_N));
-    }
-
-    @Test
-    public void TC18_oldLater_newShifted_fmtSlash() {
-        assertEquals(7L, DateHelper.getDaysBetweenTwoDate(
-                "25/05/2026", "18/05/2026", DateFormats.S_DDMMYYYY));
-    }
-
-    @Test
-    @Tag("observed-failure")
-    public void TC19_oldLater_newShifted_fmtDashDateTime() {
+    public void TC2_oldLater_newShifted_fmtDashDateTime() {
         assertEquals(7L, DateHelper.getDaysBetweenTwoDate(
                 "2026-05-25, 10:00AM", "2026-05-18, 10:00AM", DateFormats.D_YYYYMMDDHHMMA));
     }
 
     @Test
-    public void TC20_oldLater_newInvalid_fmtDashDateTime() {
+    public void TC3_oldInvalid_newInvalid_fmtMonthName() {
         assertNull(DateHelper.getDaysBetweenTwoDate(
-                "2026-05-20, 10:00AM", "bad-date", DateFormats.D_YYYYMMDDHHMMA));
+                "bad-date", "bad-date", DateFormats.D_DDMMYYYY_N));
     }
 
     @Test
-    public void TC21_oldLater_newInvalid_fmtMonthName() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "20-May-2026", "bad-date", DateFormats.D_DDMMYYYY_N));
+    public void TC4_hours_oldEarlier_newShifted_fmtMonthName() {
+        assertEquals(-192L, DateHelper.getHoursBetweenTwoDate(
+                "10-May-2026", "18-May-2026", DateFormats.D_DDMMYYYY_N));
     }
 
     @Test
-    public void TC22_oldInvalid_newSameBase_fmtSlash() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "15/05/2026", DateFormats.S_DDMMYYYY));
+    public void TC5_hours_oldLater_newInvalid_fmtSlash() {
+        assertNull(DateHelper.getHoursBetweenTwoDate(
+                "20/05/2026", "bad-date", DateFormats.S_DDMMYYYY));
     }
 
     @Test
-    public void TC23_oldInvalid_newSameBase_fmtDashDateTime() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
+    public void TC6_hours_oldInvalid_newSameBase_fmtDashDateTime() {
+        assertNull(DateHelper.getHoursBetweenTwoDate(
                 "bad-date", "2026-05-15, 10:00AM", DateFormats.D_YYYYMMDDHHMMA));
     }
 
     @Test
-    public void TC24_oldInvalid_newShifted_fmtDashDateTime() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "2026-05-18, 10:00AM", DateFormats.D_YYYYMMDDHHMMA));
+    public void TC7_minutes_oldEarlier_newInvalid_fmtDashDateTime() {
+        assertNull(DateHelper.getMinutesBetweenTwoDates(
+                "2026-05-10, 08:00AM", "bad-date", DateFormats.D_YYYYMMDDHHMMA));
     }
 
     @Test
-    public void TC25_oldInvalid_newShifted_fmtMonthName() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "18-May-2026", DateFormats.D_DDMMYYYY_N));
+    public void TC8_minutes_oldLater_newSameBase_fmtMonthName() {
+        assertEquals(7200L, DateHelper.getMinutesBetweenTwoDates(
+                "20-May-2026", "15-May-2026", DateFormats.D_DDMMYYYY_N));
     }
 
     @Test
-    public void TC26_oldInvalid_newInvalid_fmtSlash() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "bad-date", DateFormats.S_DDMMYYYY));
+    public void TC9_minutes_oldInvalid_newShifted_fmtSlash() {
+        assertNull(DateHelper.getMinutesBetweenTwoDates(
+                "bad-date", "18/05/2026", DateFormats.S_DDMMYYYY));
     }
 
-    @Test
-    public void TC27_oldInvalid_newInvalid_fmtMonthName() {
-        assertNull(DateHelper.getDaysBetweenTwoDate(
-                "bad-date", "bad-date", DateFormats.D_DDMMYYYY_N));
-    }
 }

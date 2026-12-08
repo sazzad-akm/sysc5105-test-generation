@@ -1,0 +1,86 @@
+-------------------------------------------------------------------------------
+Test set: DateHelperCategoryPartitionTest
+-------------------------------------------------------------------------------
+Tests run: 22, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.109 s <<< FAILURE! -- in DateHelperCategoryPartitionTest
+DateHelperCategoryPartitionTest.CF3_isoToMonthName_ordinaryDate -- Time elapsed: 0.022 s
+DateHelperCategoryPartitionTest.CF4_monthNameToIso_leapDay -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF16_minutes_invalidNewDate_error_returnsNull -- Time elapsed: 0.004 s
+DateHelperCategoryPartitionTest.TF3_formatMismatch_error_returnsNull -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.TF1_invalidOldDate_error_returnsNull -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.CF6_monthNameToSlash_canadaLocale -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <15/03/2024> but was: <31/12/1969>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at DateHelperCategoryPartitionTest.CF6_monthNameToSlash_canadaLocale(DateHelperCategoryPartitionTest.java:172)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF7_leapYearBoundary_monthNameFormat_returnsNegativeTwo -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.CF7_impossibleDate_error_notConverted -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: invalid input was converted to the date 01/03/2023 ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at DateHelperCategoryPartitionTest.assertNotConvertedToDate(DateHelperCategoryPartitionTest.java:134)
+	at DateHelperCategoryPartitionTest.CF7_impossibleDate_error_notConverted(DateHelperCategoryPartitionTest.java:179)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF9_dateTimeAmPm_canadaLocale_exposesLocaleDefect -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <5> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperCategoryPartitionTest.TF9_dateTimeAmPm_canadaLocale_exposesLocaleDefect(DateHelperCategoryPartitionTest.java:263)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF5_earlierOldDate_slashFormat_returnsNegativeDiff -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF8_dateTimeAmPm_usLocale_returnsNegativeEight -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.CF1_isoToSlash_ordinaryDate -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF6_laterOldDate_monthNameFormat_returnsPositiveDiff -- Time elapsed: 0 s
+DateHelperCategoryPartitionTest.CF8_malformedText_error_notConverted -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: invalid input was converted to the date 31/12/1969 ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at DateHelperCategoryPartitionTest.assertNotConvertedToDate(DateHelperCategoryPartitionTest.java:134)
+	at DateHelperCategoryPartitionTest.CF8_malformedText_error_notConverted(DateHelperCategoryPartitionTest.java:186)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+DateHelperCategoryPartitionTest.TF2_invalidNewDate_error_returnsNull -- Time elapsed: 0.002 s
+DateHelperCategoryPartitionTest.CF5_slashToMonthName_lastDayOfYear -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.CF2_slashToIso_ordinaryDate -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF20_minutes_sameHour_usLocale_returnsNegativeFortyFive -- Time elapsed: 0 s
+DateHelperCategoryPartitionTest.TF14_hours_sameDayAmToPm_usLocale_returnsNegativeTwo -- Time elapsed: 0 s
+DateHelperCategoryPartitionTest.TF4_sameDates_single_returnsZero -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.TF10_hours_invalidOldDate_error_returnsNull -- Time elapsed: 0.001 s
+DateHelperCategoryPartitionTest.CF9_wrongSourcePattern_error_notConverted -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: invalid input was converted to the date 31/12/1969 ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at DateHelperCategoryPartitionTest.assertNotConvertedToDate(DateHelperCategoryPartitionTest.java:134)
+	at DateHelperCategoryPartitionTest.CF9_wrongSourcePattern_error_notConverted(DateHelperCategoryPartitionTest.java:193)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
