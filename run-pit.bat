@@ -1,8 +1,10 @@
 @echo off
 cd /d "%~dp0"
 
-set "JAVA_HOME=C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot"
-set "PATH=%JAVA_HOME%\bin;C:\Tools\apache-maven-3.9.16\bin;%PATH%"
+if not defined JAVA_HOME (echo Please set JAVA_HOME to a JDK 11 folder & pause & exit /b 1)
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+where mvn >nul 2>nul || (echo Please add the Maven bin folder to PATH & pause & exit /b 1)
+set "JAVA_TOOL_OPTIONS=-Duser.language=en -Duser.country=CA -Duser.timezone=America/Toronto"
 
 for /f %%I in ('powershell -NoProfile -Command "Get-Date -Format 'yyyyMMdd-HHmmss'"') do set "STAMP=%%I"
 set "PIT_DIR=results\pit-%STAMP%"
