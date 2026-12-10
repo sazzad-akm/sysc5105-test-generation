@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="QuadraticCombinatorialTest" time="0.045" tests="27" errors="6" skipped="0" failures="3">
+  <properties>
+    <property name="sun.desktop" value="windows"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\5105\FinalProject\ProjectCode\target\test-classes;D:\5105\FinalProject\ProjectCode\target\classes;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\akmsa\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\akmsa\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="America/Toronto"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CA"/>
+    <property name="sun.boot.library.path" value="C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\akmsa\AppData\Local\Temp\surefire15221841841596330901\surefirebooter-20261206190637325_3.jar C:\Users\akmsa\AppData\Local\Temp\surefire15221841841596330901 2026-12-06T19-06-37_131-jvmRun1 surefire-20261206190637325_1tmp surefire_0-20261206190637325_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="*CombinatorialTest"/>
+    <property name="surefire.test.class.path" value="D:\5105\FinalProject\ProjectCode\target\test-classes;D:\5105\FinalProject\ProjectCode\target\classes;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\akmsa\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\akmsa\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\akmsa\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\akmsa"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\5105\FinalProject\ProjectCode"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="C:\Users\akmsa\AppData\Local\Temp\surefire15221841841596330901\surefirebooter-20261206190637325_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="11.0.32.1+1"/>
+    <property name="user.name" value="akmsa"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="surefire.reportFormat" value="plain"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-11.0.32.1+1"/>
+    <property name="localRepository" value="C:\Users\akmsa\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\akmsa\AppData\Local\Temp\"/>
+    <property name="java.version" value="11.0.32.1"/>
+    <property name="user.dir" value="D:\5105\FinalProject\ProjectCode"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.library.path" value="C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin;C:\Tools\apache-maven-3.9.16\bin;C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin;C:\Tools\apache-maven-3.9.16\bin;C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\akmsa\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\akmsa\AppData\Local\Programs\Python\Python314\;C:\Users\akmsa\AppData\Local\Programs\Python\Launcher\;C:\Users\akmsa\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin;C:\Users\akmsa\AppData\Local\Microsoft\WindowsApps;C:\Users\akmsa\.local\bin;C:\Users\akmsa\AppData\Roaming\npm;C:\Users\akmsa\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\akmsa\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\akmsa\AppData\Local\PowerToys\DSCModules\;C:\Users\akmsa\AppData\Local\PowerToys\bin\;;c:\Users\akmsa\.vscode\extensions\vscjava.vscode-java-debug-0.60.0\bundled\scripts\noConfigScripts;."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="11.0.32.1+1"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="55.0"/>
+    <property name="maven.test.failure.ignore" value="true"/>
+  </properties>
+  <testcase name="TC21_aZero_bPos_cPos" classname="QuadraticCombinatorialTest" time="0.004"/>
+  <testcase name="TC26_aPos_bPos_cNeg" classname="QuadraticCombinatorialTest" time="0.011"/>
+  <testcase name="TC9_aPos_bPos_cZero" classname="QuadraticCombinatorialTest" time="0.001">
+    <error type="NotEnoughPrecisionException"><![CDATA[NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC9_aPos_bPos_cZero(QuadraticCombinatorialTest.java:112)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></error>
+  </testcase>
+  <testcase name="TC17_aZero_bNeg_cPos" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC3_aNeg_bPos_cPos" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC11_aNeg_bNeg_cPos" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC6_aZero_bPos_cNeg" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC19_aZero_bZero_cZero" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC1_aNeg_bNeg_cNeg" classname="QuadraticCombinatorialTest" time="0.002">
+    <failure message="expected: &lt;x1 = -1 + 2i&#10;x2 = -1 - 2i&gt; but was: &lt;x1 = -1 + -2i&#10;x2 = -1 - -2i&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+expected: <x1 = -1 + 2i
+x2 = -1 - 2i> but was: <x1 = -1 + -2i
+x2 = -1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCombinatorialTest.TC1_aNeg_bNeg_cNeg(QuadraticCombinatorialTest.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></failure>
+  </testcase>
+  <testcase name="TC18_aZero_bZero_cNeg" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC8_aPos_bZero_cNeg" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC20_aZero_bPos_cZero" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC22_aPos_bNeg_cNeg" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC2_aNeg_bZero_cZero" classname="QuadraticCombinatorialTest" time="0.001">
+    <error type="NotEnoughPrecisionException"><![CDATA[NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC2_aNeg_bZero_cZero(QuadraticCombinatorialTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></error>
+  </testcase>
+  <testcase name="TC12_aNeg_bZero_cNeg" classname="QuadraticCombinatorialTest" time="0.001">
+    <failure message="expected: &lt;x1 = 2i&#10;x2 = -2i&gt; but was: &lt;x1 = -2i&#10;x2 = --2i&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+expected: <x1 = 2i
+x2 = -2i> but was: <x1 = -2i
+x2 = --2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCombinatorialTest.TC12_aNeg_bZero_cNeg(QuadraticCombinatorialTest.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></failure>
+  </testcase>
+  <testcase name="TC10_aNeg_bNeg_cZero" classname="QuadraticCombinatorialTest" time="0.001">
+    <error type="NotEnoughPrecisionException"><![CDATA[NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC10_aNeg_bNeg_cZero(QuadraticCombinatorialTest.java:129)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></error>
+  </testcase>
+  <testcase name="TC4_aZero_bNeg_cZero" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC14_aNeg_bPos_cNeg" classname="QuadraticCombinatorialTest" time="0.001">
+    <failure message="expected: &lt;x1 = 1 + 2i&#10;x2 = 1 - 2i&gt; but was: &lt;x1 = 1 + -2i&#10;x2 = 1 - -2i&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+expected: <x1 = 1 + 2i
+x2 = 1 - 2i> but was: <x1 = 1 + -2i
+x2 = 1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCombinatorialTest.TC14_aNeg_bPos_cNeg(QuadraticCombinatorialTest.java:160)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></failure>
+  </testcase>
+  <testcase name="TC25_aPos_bZero_cPos" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC16_aZero_bNeg_cNeg" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC23_aPos_bNeg_cZero" classname="QuadraticCombinatorialTest" time="0.001">
+    <error type="NotEnoughPrecisionException"><![CDATA[NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC23_aPos_bNeg_cZero(QuadraticCombinatorialTest.java:231)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></error>
+  </testcase>
+  <testcase name="TC5_aZero_bZero_cPos" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC7_aPos_bNeg_cPos" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC27_aPos_bPos_cPos" classname="QuadraticCombinatorialTest" time="0.0"/>
+  <testcase name="TC15_aNeg_bPos_cZero" classname="QuadraticCombinatorialTest" time="0.002">
+    <error type="NotEnoughPrecisionException"><![CDATA[NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC15_aNeg_bPos_cZero(QuadraticCombinatorialTest.java:172)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></error>
+  </testcase>
+  <testcase name="TC13_aNeg_bZero_cPos" classname="QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="TC24_aPos_bZero_cZero" classname="QuadraticCombinatorialTest" time="0.001">
+    <error type="NotEnoughPrecisionException"><![CDATA[NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC24_aPos_bZero_cZero(QuadraticCombinatorialTest.java:239)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+]]></error>
+  </testcase>
+</testsuite>

@@ -1,0 +1,124 @@
+-------------------------------------------------------------------------------
+Test set: QuadraticCombinatorialTest
+-------------------------------------------------------------------------------
+Tests run: 27, Failures: 3, Errors: 6, Skipped: 0, Time elapsed: 0.045 s <<< FAILURE! -- in QuadraticCombinatorialTest
+QuadraticCombinatorialTest.TC21_aZero_bPos_cPos -- Time elapsed: 0.004 s
+QuadraticCombinatorialTest.TC26_aPos_bPos_cNeg -- Time elapsed: 0.009 s
+QuadraticCombinatorialTest.TC9_aPos_bPos_cZero -- Time elapsed: 0 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC9_aPos_bPos_cZero(QuadraticCombinatorialTest.java:112)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC17_aZero_bNeg_cPos -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC3_aNeg_bPos_cPos -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC11_aNeg_bNeg_cPos -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC6_aZero_bPos_cNeg -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC19_aZero_bZero_cZero -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC1_aNeg_bNeg_cNeg -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = -1 + 2i
+x2 = -1 - 2i> but was: <x1 = -1 + -2i
+x2 = -1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCombinatorialTest.TC1_aNeg_bNeg_cNeg(QuadraticCombinatorialTest.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC18_aZero_bZero_cNeg -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC8_aPos_bZero_cNeg -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC20_aZero_bPos_cZero -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC22_aPos_bNeg_cNeg -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC2_aNeg_bZero_cZero -- Time elapsed: 0.001 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC2_aNeg_bZero_cZero(QuadraticCombinatorialTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC12_aNeg_bZero_cNeg -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = 2i
+x2 = -2i> but was: <x1 = -2i
+x2 = --2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCombinatorialTest.TC12_aNeg_bZero_cNeg(QuadraticCombinatorialTest.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC10_aNeg_bNeg_cZero -- Time elapsed: 0.001 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC10_aNeg_bNeg_cZero(QuadraticCombinatorialTest.java:129)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC4_aZero_bNeg_cZero -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC14_aNeg_bPos_cNeg -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = 1 + 2i
+x2 = 1 - 2i> but was: <x1 = 1 + -2i
+x2 = 1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCombinatorialTest.TC14_aNeg_bPos_cNeg(QuadraticCombinatorialTest.java:160)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC25_aPos_bZero_cPos -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC16_aZero_bNeg_cNeg -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC23_aPos_bNeg_cZero -- Time elapsed: 0.001 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC23_aPos_bNeg_cZero(QuadraticCombinatorialTest.java:231)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC5_aZero_bZero_cPos -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC7_aPos_bNeg_cPos -- Time elapsed: 0.001 s
+QuadraticCombinatorialTest.TC27_aPos_bPos_cPos -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC15_aNeg_bPos_cZero -- Time elapsed: 0.001 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC15_aNeg_bPos_cZero(QuadraticCombinatorialTest.java:172)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+QuadraticCombinatorialTest.TC13_aNeg_bZero_cPos -- Time elapsed: 0 s
+QuadraticCombinatorialTest.TC24_aPos_bZero_cZero -- Time elapsed: 0.001 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:19)
+	at QuadraticCombinatorialTest.runTest(QuadraticCombinatorialTest.java:29)
+	at QuadraticCombinatorialTest.TC24_aPos_bZero_cZero(QuadraticCombinatorialTest.java:239)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
